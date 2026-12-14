@@ -1,8 +1,10 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { useNavigate } from 'react-router'
 import { useForm } from 'react-hook-form'
+import { Auth } from '../context/AuthContext'
 
 const Login = () => {
+  const {loggedInUser, setLoggedInUser}= useContext(Auth)
   const {register,
     reset,
     handleSubmit,
@@ -11,7 +13,7 @@ const Login = () => {
     
   let navigate = useNavigate();
   let formSubmit= (data)=>{
-   console.log(data)
+   
   reset()
   }
   return (

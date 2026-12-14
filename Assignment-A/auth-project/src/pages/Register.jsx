@@ -1,8 +1,10 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { useNavigate } from 'react-router'
 import {useForm} from 'react-hook-form'
+import { Auth } from '../context/AuthContext'
 
 const Register = () => {
+  const {registeredUsers,setRegisteredUsers}  = useContext(Auth)
 
   const {register,
     reset,
@@ -11,10 +13,22 @@ const Register = () => {
      } = useForm()
     
   let navigate = useNavigate();
-  let formSubmit= (data)=>{
-   console.log(data)
-  reset()
-  }
+let formSubmit = (data) => {
+
+  const updatedUsers = [...registeredUsers, data];
+
+  setRegisteredUsers(updatedUsers);
+
+  localStorage.setItem(
+    'registeredUsers',
+    JSON.stringify(updatedUsers)
+  );
+
+  alert("User registered successfully");
+
+  reset();
+}
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-950 px-4 py-10">
 
@@ -85,8 +99,8 @@ const Register = () => {
           <div>
             <label className="text-sm text-slate-300">Confirm Password</label>
             <input
-             {...register("password", {
-              required: "password is required",
+             {...register("confirmPassword", {
+              required: "Confirm Password is required",
               minLength:{value: 6, 
                 message: "minimum  length is 6"
               },
@@ -95,6 +109,7 @@ const Register = () => {
               placeholder="Confirm your password"
               className="w-full mt-2 p-3 rounded-lg bg-slate-800 border border-slate-700 text-white outline-none focus:border-indigo-500"
             />
+             {errors.password && <p className='text-red-600'>{errors.password.message}</p>}
           </div>
 
           <button
