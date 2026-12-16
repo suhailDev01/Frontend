@@ -2,8 +2,8 @@ import { createContext, useState } from "react";
 
  export const Auth = createContext();
   export const AuthProvider = ({children}) =>{
-    const [registeredUsers, setRegisteredUsers]= useState([]);
-    const [loggedInUser, setLoggedInUser] = useState(null)
+    const [registeredUsers, setRegisteredUsers]= useState(JSON.parse(localStorage.getItem("registeredUsers")) || []);
+    const [loggedInUser, setLoggedInUser] = useState(JSON.parse(localStorage.getItem("loggedInUser")))
       console.log("AuthProvider is running!");
     console.log("registered User->", registeredUsers)
     console.log("Logged In User->", loggedInUser)

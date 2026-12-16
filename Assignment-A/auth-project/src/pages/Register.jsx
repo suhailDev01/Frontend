@@ -4,7 +4,7 @@ import {useForm} from 'react-hook-form'
 import { Auth } from '../context/AuthContext'
 
 const Register = () => {
-  const {registeredUsers,setRegisteredUsers}  = useContext(Auth)
+  const {registeredUsers,setRegisteredUsers, setLoggedInUser}  = useContext(Auth)
 
   const {register,
     reset,
@@ -18,14 +18,15 @@ let formSubmit = (data) => {
   const updatedUsers = [...registeredUsers, data];
 
   setRegisteredUsers(updatedUsers);
-
+setLoggedInUser(data);
+localStorage.setItem("loggedInUser", JSON.stringify(data))
   localStorage.setItem(
     'registeredUsers',
     JSON.stringify(updatedUsers)
   );
 
   alert("User registered successfully");
-
+   navigate("/mainlayout")
   reset();
 }
 
